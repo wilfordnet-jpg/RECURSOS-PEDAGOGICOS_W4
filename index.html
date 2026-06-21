@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centro de Recursos Pedagógicos</title>
+
+<!-- 
+  =========================================================================
+  CENTRO DE RECURSOS PEDAGÓGICOS
+  Repositorio de materiales de estudio - Estilo LMS minimalista
+  -------------------------------------------------------------------------
+  GUÍA RÁPIDA DE EDICIÓN:
+  1. Para cambiar el título del sitio: busca <h1 class="brand-title">
+  2. Para añadir/editar módulos: busca la sección "TARJETAS DE MÓDULOS" 
+     más abajo. Cada <article class="card"> es un módulo independiente.
+     Solo copia un bloque <article>...</article> y cambia su contenido.
+  3. Cada tarjeta tiene un atributo data-keywords que el buscador usa
+     para filtrar. Actualízalo si cambias el título o tema.
+  4. Los enlaces "Acceder al material" están en el atributo href de 
+     cada <a class="card-btn">. Reemplaza "#" por tu URL o ruta de archivo.
+  =========================================================================
+-->
+
+<style>
+  /* =========================================================
+     1. RESET Y VARIABLES GLOBALES
+     ========================================================= */
+  :root {
+    --color-bg: #FFFFFF;
+    --color-bg-soft: #F8FAFC;       /* fondo gris muy claro para zonas alternas */
+    --color-primary: #1A365D;       /* azul oscuro - acento principal */
+    --color-primary-hover: #122644; /* azul oscuro, variante hover */
+    --color-slate: #475569;         /* gris pizarra - texto secundario */
+    --color-slate-light: #94A3B8;   /* gris pizarra claro - detalles */
+    --color-border: #E2E8F0;        /* bordes sutiles */
+    --color-text: #1E293B;          /* texto principal */
+
+    --font-base: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    --radius: 6px;
+    --max-width: 1180px;
+    --transition: 0.15s ease;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-base);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  img, svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* Accesibilidad: foco visible para navegación por teclado */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* =========================================================
+     2. CABECERA / HEADER
+     ========================================================= */
+  .site-header {
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px 24px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius);
+    background-color: var(--color-primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .brand-subtitle {
+    font-size: 0.75rem;
+    color: var(--color-slate);
+    font-weight: 400;
+  }
+
+  /* Navegación principal */
+  .main-nav ul {
+    display: flex;
+    gap: 28px;
+  }
+
+  .main-nav a {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--color-slate);
+    padding: 6px 2px;
+    border-bottom: 2px solid transparent;
+    transition: color var(--transition), border-color var(--transition);
+  }
+
+  .main-nav a:hover,
+  .main-nav a.active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+  }
+
+  /* Botón hamburguesa (solo visible en móvil) */
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-toggle span,
+  .nav-toggle span::before,
+  .nav-toggle span::after {
+    content: '';
+    display: block;
+    width: 18px;
+    height: 2px;
+    background-color: var(--color-primary);
+    position: relative;
+    transition: var(--transition);
+  }
+
+  .nav-toggle span::before { position: absolute; top: -6px; }
+  .nav-toggle span::after  { position: absolute; top: 6px; }
+
+  /* =========================================================
+     3. SECCIÓN DE BIENVENIDA + BUSCADOR
+     ========================================================= */
+  .hero {
+    background-color: var(--color-bg-soft);
+    border-bottom: 1px solid var(--color-border);
+    padding: 48px 0 40px;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-text {
+    color: var(--color-slate);
+    font-size: 0.98rem;
+    max-width: 60ch;
+    margin-bottom: 28px;
+  }
+
+  /* Barra de búsqueda */
+  .search-wrap {
+    position: relative;
+    max-width: 520px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-slate-light);
+    pointer-events: none;
+  }
+
+  #search-input {
+    width: 100%;
+    padding: 12px 16px 12px 42px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-family: var(--font-base);
+    font-size: 0.95rem;
+    background-color: #fff;
+    color: var(--color-text);
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+
+  #search-input::placeholder {
+    color: var(--color-slate-light);
+  }
+
+  #search-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(26, 54, 93, 0.1);
+    outline: none;
+  }
+
+  #search-results-count {
+    font-size: 0.82rem;
+    color: var(--color-slate-light);
+    margin-top: 8px;
+    min-height: 1.2em;
+  }
+
+  /* =========================================================
+     4. CONTENIDO PRINCIPAL / MÓDULOS
+     ========================================================= */
+  .main-content {
+    padding: 48px 0 64px;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 14px;
+  }
+
+  .section-heading h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .section-heading .count {
+    font-size: 0.82rem;
+    color: var(--color-slate-light);
+  }
+
+  /* Grid responsivo de tarjetas */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-bg);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color var(--transition), transform var(--transition);
+  }
+
+  .card:hover {
+    border-color: var(--color-primary);
+  }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    background-color: #EAF0F8;
+    padding: 3px 9px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    width: fit-content;
+  }
+
+  .card-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 8px;
+    line-height: 1.35;
+  }
+
+  .card-desc {
+    font-size: 0.88rem;
+    color: var(--color-slate);
+    margin-bottom: 18px;
+    flex-grow: 1;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--color-slate-light);
+    margin-bottom: 16px;
+  }
+
+  .card-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: var(--color-primary);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    transition: background-color var(--transition);
+  }
+
+  .card-btn:hover {
+    background-color: var(--color-primary-hover);
+  }
+
+  /* Mensaje cuando el buscador no encuentra resultados */
+  .no-results {
+    display: none;
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--color-slate);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .no-results.visible {
+    display: block;
+  }
+
+  /* =========================================================
+     5. PIE DE PÁGINA / FOOTER
+     ========================================================= */
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-bg-soft);
+    padding: 32px 0;
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-text {
+    font-size: 0.82rem;
+    color: var(--color-slate);
+  }
+
+  .visit-counter {
+    font-size: 0.82rem;
+    color: var(--color-slate);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #fff;
+    border: 1px solid var(--color-border);
+    padding: 6px 12px;
+    border-radius: var(--radius);
+  }
+
+  .visit-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #16A34A;
+    flex-shrink: 0;
+  }
+
+  .visit-counter strong {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  /* =========================================================
+     6. RESPONSIVE - MÓVIL
+     ========================================================= */
+  @media (max-width: 768px) {
+    .nav-toggle {
+      display: flex;
+    }
+
+    .main-nav {
+      display: none;
+      width: 100%;
+      order: 3;
+    }
+
+    .main-nav.open {
+      display: block;
+    }
+
+    .main-nav ul {
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid var(--color-border);
+      margin-top: 16px;
+      padding-top: 8px;
+    }
+
+    .main-nav a {
+      display: block;
+      padding: 12px 4px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .hero-title {
+      font-size: 1.4rem;
+    }
+
+    .footer-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .card-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Respeta preferencia de movimiento reducido */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">CR</div>
+        <div>
+          <!-- EDITA AQUÍ el título de tu repositorio -->
+          <h1 class="brand-title">Centro de Recursos Pedagógicos</h1>
+          <p class="brand-subtitle">Repositorio personal de materiales de estudio</p>
+        </div>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="#inicio" class="active">Inicio</a></li>
+          <li><a href="#modulos">Módulos</a></li>
+          <li><a href="#recursos">Recursos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= HERO + BUSCADOR ================= -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <h2 class="hero-title">Materiales de estudio organizados por módulo</h2>
+      <p class="hero-text">
+        Consulta apuntes, guías y recursos complementarios clasificados por tema.
+        Usa el buscador para filtrar rápidamente por título o palabra clave.
+      </p>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="search-input" placeholder="Buscar por título o tema (ej. álgebra, historia...)" autocomplete="off">
+      </div>
+      <p id="search-results-count"></p>
+    </div>
+  </section>
+
+  <!-- ================= CONTENIDO PRINCIPAL ================= -->
+  <main class="main-content" id="modulos">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Módulos disponibles</h2>
+        <span class="count" id="module-count">6 recursos</span>
+      </div>
+
+      <!-- =========================================================
+           TARJETAS DE MÓDULOS
+           Para añadir un módulo nuevo: copia un <article class="card">
+           completo y pégalo antes de </div> (cierre de .card-grid).
+           data-keywords: palabras que el buscador usará para filtrar.
+           ========================================================= -->
+      <div class="card-grid" id="card-grid">
+
+        <article class="card" data-keywords="matemáticas algebra ecuaciones funciones">
+          <span class="card-tag">Módulo 01</span>
+          <h3 class="card-title">Fundamentos de Álgebra</h3>
+          <p class="card-desc">Operaciones con polinomios, ecuaciones de primer y segundo grado, y sistemas de ecuaciones lineales.</p>
+          <div class="card-meta">
+            <span>📄 PDF · 18 págs.</span>
+          </div>
+          <a href="#" class="card-btn">Acceder al material</a>
+        </article>
+
+        <article class="card" data-keywords="historia universal civilizaciones antiguas">
+          <span class="card-tag">Módulo 02</span>
+          <h3 class="card-title">Civilizaciones Antiguas</h3>
+          <p class="card-desc">Línea de tiempo y análisis comparativo de Mesopotamia, Egipto, Grecia y Roma.</p>
+          <div class="card-meta">
+            <span>📄 PDF · 24 págs.</span>
+          </div>
+          <a href="#" class="card-btn">Acceder al material</a>
+        </article>
+
+        <article class="card" data-keywords="biologia celula genetica adn">
+          <span class="card-tag">Módulo 03</span>
+          <h3 class="card-title">Biología Celular</h3>
+          <p class="card-desc">Estructura y función celular, procesos de mitosis y meiosis, introducción a la genética básica.</p>
+          <div class="card-meta">
+            <span>📊 Slides · 32 diapositivas</span>
+          </div>
+          <a href="#" class="card-btn">Acceder al material</a>
+        </article>
+
+        <article class="card" data-keywords="literatura ensayo redaccion comprension lectora">
+          <span class="card-tag">Módulo 04</span>
+          <h3 class="card-title">Comprensión Lectora y Ensayo</h3>
+          <p class="card-desc">Técnicas de análisis textual y estructura argumentativa para la redacción de ensayos académicos.</p>
+          <div class="card-meta">
+            <span>📄 PDF · 15 págs.</span>
+          </div>
+          <a href="#" class="card-btn">Acceder al material</a>
+        </article>
+
+        <article class="card" data-keywords="fisica mecanica cinematica newton">
+          <span class="card-tag">Módulo 05</span>
+          <h3 class="card-title">Mecánica Clásica</h3>
+          <p class="card-desc">Cinemática, leyes de Newton y aplicación práctica en problemas de movimiento rectilíneo.</p>
+          <div class="card-meta">
+            <span>📄 PDF · 20 págs.</span>
+          </div>
+          <a href="#" class="card-btn">Acceder al material</a>
+        </article>
+
+        <article class="card" data-keywords="programacion logica algoritmos python">
+          <span class="card-tag">Módulo 06</span>
+          <h3 class="card-title">Lógica de Programación</h3>
+          <p class="card-desc">Introducción a algoritmos, estructuras de control y pseudocódigo aplicado con ejemplos en Python.</p>
+          <div class="card-meta">
+            <span>💻 Notebook · 12 ejercicios</span>
+          </div>
+          <a href="#" class="card-btn">Acceder al material</a>
+        </article>
+
+      </div>
+
+      <!-- Mensaje que aparece si la búsqueda no encuentra coincidencias -->
+      <p class="no-results" id="no-results">No se encontraron materiales que coincidan con tu búsqueda.</p>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer" id="recursos">
+    <div class="container footer-inner">
+      <p class="footer-text">© 2026 Centro de Recursos Pedagógicos — Repositorio personal de estudio.</p>
+      <div class="visit-counter">
+        <span class="visit-dot" aria-hidden="true"></span>
+        <span>Total de visitas: <strong id="visit-count">0</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================
+       SCRIPT 1: MENÚ MÓVIL (hamburguesa)
+       ========================================================= */
+    const navToggle = document.getElementById('nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    /* =========================================================
+       SCRIPT 2: BUSCADOR / FILTRO DE MATERIALES
+       Filtra las tarjetas .card según el texto introducido,
+       comparando contra el título, la descripción y el 
+       atributo data-keywords de cada tarjeta.
+       ========================================================= */
+    const searchInput = document.getElementById('search-input');
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const resultsCount = document.getElementById('search-results-count');
+    const noResultsMsg = document.getElementById('no-results');
+    const moduleCount = document.getElementById('module-count');
+
+    function filterCards() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const title = card.querySelector('.card-title').textContent.toLowerCase();
+        const desc = card.querySelector('.card-desc').textContent.toLowerCase();
+        const keywords = (card.dataset.keywords || '').toLowerCase();
+
+        const matches = title.includes(query) || desc.includes(query) || keywords.includes(query);
+        card.style.display = matches ? '' : 'none';
+        if (matches) visibleCount++;
+      });
+
+      // Mensaje de "sin resultados"
+      noResultsMsg.classList.toggle('visible', visibleCount === 0);
+
+      // Texto de ayuda bajo el buscador
+      resultsCount.textContent = query
+        ? `${visibleCount} resultado(s) para "${query}"`
+        : '';
+
+      moduleCount.textContent = `${visibleCount} recurso${visibleCount === 1 ? '' : 's'}`;
+    }
+
+    searchInput.addEventListener('input', filterCards);
+
+    /* =========================================================
+       SCRIPT 3: CONTADOR DE VISITAS (simulado con localStorage)
+       Incrementa el contador cada vez que se carga la página
+       en este navegador. Es una simulación local, no un 
+       contador real de visitantes únicos del servidor.
+       ========================================================= */
+    function updateVisitCounter() {
+      const STORAGE_KEY = 'crp_visit_count';
+      let count = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+
+      if (isNaN(count)) {
+        // Punto de partida simulado para dar sensación de actividad
+        count = 128;
+      }
+      count += 1;
+
+      localStorage.setItem(STORAGE_KEY, count);
+      document.getElementById('visit-count').textContent = count.toLocaleString('es-ES');
+    }
+
+    updateVisitCounter();
+  </script>
+
+</body>
+</html>
